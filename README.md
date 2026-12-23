@@ -1,6 +1,6 @@
 # SuperBattleBalls
 
-![Build](https://github.com/luinbytes/SuperBattleBalls/actions/workflows/build.yml/badge.svg)
+![Build](https://github.com/luinbytes/super-battle-balls/actions/workflows/build.yml/badge.svg)
 
 Client-side cheat mod for **Super Battle Golf** built on MelonLoader.
 

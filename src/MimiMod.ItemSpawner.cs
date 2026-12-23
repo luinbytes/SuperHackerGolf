@@ -5,7 +5,7 @@ using HarmonyLib;
 using MelonLoader;
 using UnityEngine;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     // ── E29: item spawner (debug helper) ──────────────────────────────────────
     //
@@ -67,7 +67,7 @@ public partial class SuperHackerGolf
             }
             if (cachedItemTypeEnum == null || inventoryType == null)
             {
-                MelonLogger.Warning("[SuperHackerGolf] Item spawner: ItemType or PlayerInventory type missing");
+                MelonLogger.Warning("[SuperBattleBalls] Item spawner: ItemType or PlayerInventory type missing");
                 return;
             }
 
@@ -113,14 +113,14 @@ public partial class SuperHackerGolf
             InstallCheatsEnabledPatch();
 
             MelonLogger.Msg(
-                $"[SuperHackerGolf] Item spawner: {itemSpawnCatalog.Count} items cataloged, " +
+                $"[SuperBattleBalls] Item spawner: {itemSpawnCatalog.Count} items cataloged, " +
                 $"CmdAddItem={(cachedCmdAddItemMethod != null ? "Y" : "n")} " +
                 $"ServerTryAddItem={(cachedServerTryAddItemMethod != null ? "Y" : "n")} " +
                 $"ready={itemSpawnerAvailable}");
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] Item spawner init threw {ex.GetType().Name}: {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] Item spawner init threw {ex.GetType().Name}: {ex.Message}");
         }
     }
 
@@ -148,7 +148,7 @@ public partial class SuperHackerGolf
             }
             if (matchSetupRulesType == null)
             {
-                MelonLogger.Warning("[SuperHackerGolf] MatchSetupRules type not found — cheats gate not patched");
+                MelonLogger.Warning("[SuperBattleBalls] MatchSetupRules type not found — cheats gate not patched");
                 return;
             }
 
@@ -157,21 +157,21 @@ public partial class SuperHackerGolf
                 BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
             if (target == null)
             {
-                MelonLogger.Warning("[SuperHackerGolf] MatchSetupRules.IsCheatsEnabled not found");
+                MelonLogger.Warning("[SuperBattleBalls] MatchSetupRules.IsCheatsEnabled not found");
                 return;
             }
 
-            HarmonyLib.Harmony harmony = new HarmonyLib.Harmony("com.lumods.superhackergolf.cheatsflag");
-            MethodInfo prefix = typeof(SuperHackerGolf).GetMethod(
+            HarmonyLib.Harmony harmony = new HarmonyLib.Harmony("com.lumods.super-battle-balls.cheatsflag");
+            MethodInfo prefix = typeof(SuperBattleBalls).GetMethod(
                 nameof(CheatsEnabledPrefix),
                 BindingFlags.NonPublic | BindingFlags.Static);
             harmony.Patch(target, new HarmonyMethod(prefix));
             cheatsEnabledHarmonyInstalled = true;
-            MelonLogger.Msg("[SuperHackerGolf] Patched MatchSetupRules.IsCheatsEnabled (always true)");
+            MelonLogger.Msg("[SuperBattleBalls] Patched MatchSetupRules.IsCheatsEnabled (always true)");
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] IsCheatsEnabled patch failed: {ex.GetType().Name}: {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] IsCheatsEnabled patch failed: {ex.GetType().Name}: {ex.Message}");
         }
     }
 
@@ -202,14 +202,14 @@ public partial class SuperHackerGolf
         EnsureItemSpawnerInitialized();
         if (!itemSpawnerAvailable)
         {
-            MelonLogger.Warning("[SuperHackerGolf] Item spawner not available");
+            MelonLogger.Warning("[SuperBattleBalls] Item spawner not available");
             return;
         }
 
         object inventory = GetLocalPlayerInventoryForSpawner();
         if (inventory == null)
         {
-            MelonLogger.Warning("[SuperHackerGolf] Item spawner: local PlayerInventory not resolved");
+            MelonLogger.Warning("[SuperBattleBalls] Item spawner: local PlayerInventory not resolved");
             return;
         }
 
@@ -217,7 +217,7 @@ public partial class SuperHackerGolf
         try { itemTypeBoxed = Enum.ToObject(cachedItemTypeEnum, itemTypeValue); }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] Item spawner: enum convert failed {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] Item spawner: enum convert failed {ex.Message}");
             return;
         }
 
@@ -229,12 +229,12 @@ public partial class SuperHackerGolf
             try
             {
                 cachedCmdAddItemMethod.Invoke(inventory, new object[] { itemTypeBoxed });
-                MelonLogger.Msg($"[SuperHackerGolf] Spawned ItemType({itemTypeValue}) via CmdAddItem");
+                MelonLogger.Msg($"[SuperBattleBalls] Spawned ItemType({itemTypeValue}) via CmdAddItem");
                 return;
             }
             catch (Exception ex)
             {
-                MelonLogger.Warning($"[SuperHackerGolf] CmdAddItem threw {ex.GetType().Name}: {ex.InnerException?.Message ?? ex.Message} — trying ServerTryAddItem");
+                MelonLogger.Warning($"[SuperBattleBalls] CmdAddItem threw {ex.GetType().Name}: {ex.InnerException?.Message ?? ex.Message} — trying ServerTryAddItem");
             }
         }
 
@@ -246,16 +246,16 @@ public partial class SuperHackerGolf
             try
             {
                 cachedServerTryAddItemMethod.Invoke(inventory, new object[] { itemTypeBoxed, 99 });
-                MelonLogger.Msg($"[SuperHackerGolf] Spawned ItemType({itemTypeValue}) via ServerTryAddItem (host fallback)");
+                MelonLogger.Msg($"[SuperBattleBalls] Spawned ItemType({itemTypeValue}) via ServerTryAddItem (host fallback)");
                 return;
             }
             catch (Exception ex)
             {
-                MelonLogger.Warning($"[SuperHackerGolf] ServerTryAddItem threw {ex.GetType().Name}: {ex.InnerException?.Message ?? ex.Message}");
+                MelonLogger.Warning($"[SuperBattleBalls] ServerTryAddItem threw {ex.GetType().Name}: {ex.InnerException?.Message ?? ex.Message}");
             }
         }
 
-        MelonLogger.Warning($"[SuperHackerGolf] Spawn ItemType({itemTypeValue}) failed on all paths");
+        MelonLogger.Warning($"[SuperBattleBalls] Spawn ItemType({itemTypeValue}) failed on all paths");
     }
 
     /// <summary>

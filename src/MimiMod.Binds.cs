@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     // ── E31b: Unified bind system with Hold/Toggle/Released activation ──────
     //
@@ -99,7 +99,7 @@ public partial class SuperHackerGolf
     {
         listeningBindName = name;
         listeningBindStartedAt = Time.realtimeSinceStartupAsDouble;
-        MelonLoader.MelonLogger.Msg($"[SuperHackerGolf] Rebind: listening for next key for '{name}'...");
+        MelonLoader.MelonLogger.Msg($"[SuperBattleBalls] Rebind: listening for next key for '{name}'...");
     }
 
     internal bool IsListeningForRebind(string name)
@@ -128,7 +128,7 @@ public partial class SuperHackerGolf
             {
                 if (kb[Key.Escape] != null && kb[Key.Escape].wasPressedThisFrame)
                 {
-                    MelonLoader.MelonLogger.Msg($"[SuperHackerGolf] Rebind cancelled for '{listeningBindName}'");
+                    MelonLoader.MelonLogger.Msg($"[SuperBattleBalls] Rebind cancelled for '{listeningBindName}'");
                     listeningBindName = null;
                     return;
                 }
@@ -149,7 +149,7 @@ public partial class SuperHackerGolf
                         {
                             target.Key = k;
                             SyncLegacyKeyField(listeningBindName, k);
-                            MelonLoader.MelonLogger.Msg($"[SuperHackerGolf] Rebind: '{listeningBindName}' -> {k}");
+                            MelonLoader.MelonLogger.Msg($"[SuperBattleBalls] Rebind: '{listeningBindName}' -> {k}");
                         }
                         listeningBindName = null;
                         return;  // don't process this key as a normal input

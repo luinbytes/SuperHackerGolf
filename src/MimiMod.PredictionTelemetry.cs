@@ -6,7 +6,7 @@ using System.Text;
 using MelonLoader;
 using UnityEngine;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     // ── Shot prediction telemetry ──────────────────────────────────────────────
     //
@@ -29,7 +29,7 @@ public partial class SuperHackerGolf
     //      - final rest delta  = final_rest - predicted_impact
     //      - vs-hole miss      = actual_impact - hole_position
     //      Emit a structured log line and append a CSV row to
-    //      Mods/SuperHackerGolf-telemetry.csv. Also keep the last 8 entries in
+    //      Mods/SuperBattleBalls-telemetry.csv. Also keep the last 8 entries in
     //      memory so the settings GUI can show them live.
     //
     // Toggled by config key `telemetry_enabled` (default off). When off, no
@@ -377,7 +377,7 @@ public partial class SuperHackerGolf
                          $"vsHole=|{vsHole.magnitude:F2}|m " +
                          $"flight={elapsed:F1}s";
 
-        MelonLogger.Msg("[SuperHackerGolf] Telemetry " + summary);
+        MelonLogger.Msg("[SuperBattleBalls] Telemetry " + summary);
 
         telemetryRecentSummaries.Add(summary);
         if (telemetryRecentSummaries.Count > telemetryMaxHistory)
@@ -405,7 +405,7 @@ public partial class SuperHackerGolf
         {
             if (string.IsNullOrEmpty(telemetryCsvPath))
             {
-                telemetryCsvPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Mods", "SuperHackerGolf-telemetry.csv");
+                telemetryCsvPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Mods", "SuperBattleBalls-telemetry.csv");
             }
 
             CultureInfo ic = CultureInfo.InvariantCulture;
@@ -527,7 +527,7 @@ public partial class SuperHackerGolf
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] Telemetry CSV write failed: {ex.GetType().Name}: {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] Telemetry CSV write failed: {ex.GetType().Name}: {ex.Message}");
         }
     }
 

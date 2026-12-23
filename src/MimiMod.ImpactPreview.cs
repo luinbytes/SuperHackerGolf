@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     private GameObject impactPreviewPanelObject;
     private RawImage impactPreviewRawImage;

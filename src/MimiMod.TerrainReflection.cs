@@ -4,7 +4,7 @@ using System.Reflection;
 using MelonLoader;
 using UnityEngine;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     // ── Terrain + hole reflection ──────────────────────────────────────────────
     //
@@ -95,7 +95,7 @@ public partial class SuperHackerGolf
 
             if (tmType == null || tlsType == null)
             {
-                MelonLogger.Warning("[SuperHackerGolf] TerrainManager/TerrainLayerSettings not found — falling back to ball physics material");
+                MelonLogger.Warning("[SuperBattleBalls] TerrainManager/TerrainLayerSettings not found — falling back to ball physics material");
                 return;
             }
 
@@ -149,7 +149,7 @@ public partial class SuperHackerGolf
                 BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
 
             MelonLogger.Msg(
-                $"[SuperHackerGolf] Terrain reflection: TerrainManager={(cachedTerrainManagerInstance != null ? "Y" : "n")} " +
+                $"[SuperBattleBalls] Terrain reflection: TerrainManager={(cachedTerrainManagerInstance != null ? "Y" : "n")} " +
                 $"GetDomLayerSettings={(cachedGetDominantLayerSettingsAtPoint != null ? "Y" : "n")} " +
                 $"TLS properties: " +
                 $"Bounciness={(cachedTLSBounciness != null ? "Y" : "n")} " +
@@ -160,7 +160,7 @@ public partial class SuperHackerGolf
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] Terrain reflection init failed: {ex.GetType().Name}: {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] Terrain reflection init failed: {ex.GetType().Name}: {ex.Message}");
         }
     }
 
@@ -309,7 +309,7 @@ public partial class SuperHackerGolf
                                Mathf.Abs(cachedHoles[0].Center.z - lastLoggedFirstHoleZ) > 0.1f;
                 if (changed)
                 {
-                    MelonLogger.Msg($"[SuperHackerGolf] Discovered {cachedHoles.Count} hole trigger(s); first holeRadius={cachedHoles[0].RadiusXZ:F3}m topY={cachedHoles[0].TopY:F2}");
+                    MelonLogger.Msg($"[SuperBattleBalls] Discovered {cachedHoles.Count} hole trigger(s); first holeRadius={cachedHoles[0].RadiusXZ:F3}m topY={cachedHoles[0].TopY:F2}");
                     lastLoggedHoleCount = cachedHoles.Count;
                     lastLoggedFirstHoleX = cachedHoles[0].Center.x;
                     lastLoggedFirstHoleZ = cachedHoles[0].Center.z;
@@ -317,13 +317,13 @@ public partial class SuperHackerGolf
             }
             else if (lastLoggedHoleCount != 0)
             {
-                MelonLogger.Msg("[SuperHackerGolf] No hole triggers found");
+                MelonLogger.Msg("[SuperBattleBalls] No hole triggers found");
                 lastLoggedHoleCount = 0;
             }
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] Hole reflection failed: {ex.GetType().Name}: {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] Hole reflection failed: {ex.GetType().Name}: {ex.Message}");
         }
     }
 

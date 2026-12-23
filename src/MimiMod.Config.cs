@@ -5,7 +5,7 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     private void LoadOrCreateConfig()
     {
@@ -207,7 +207,7 @@ public partial class SuperHackerGolf
         StringBuilder builder = new StringBuilder(768);
         if (includeComments)
         {
-            builder.AppendLine("# SuperHackerGolf config");
+            builder.AppendLine("# SuperBattleBalls config");
             builder.AppendLine("# Edits via the in-game settings GUI (default F8) persist back here.");
             builder.AppendLine();
         }
@@ -238,7 +238,7 @@ public partial class SuperHackerGolf
         {
             builder.AppendLine();
             builder.AppendLine("# Enables prediction telemetry. Every auto-fired shot writes a line to");
-            builder.AppendLine("# Latest.log and appends a row to Mods/SuperHackerGolf-telemetry.csv with");
+            builder.AppendLine("# Latest.log and appends a row to Mods/SuperBattleBalls-telemetry.csv with");
             builder.AppendLine("# predicted vs actual landing, wind vector, ball factors, power, pitch.");
             builder.AppendLine("# Leave off for normal play — only turn on when tuning the wind model.");
         }
@@ -304,11 +304,11 @@ public partial class SuperHackerGolf
                 Directory.CreateDirectory(configDirectory);
             }
             File.WriteAllText(configPath, BuildConfigTextFromCurrentState(true), Encoding.ASCII);
-            MelonLoader.MelonLogger.Msg($"[SuperHackerGolf] Config saved to {configPath}");
+            MelonLoader.MelonLogger.Msg($"[SuperBattleBalls] Config saved to {configPath}");
         }
         catch (Exception ex)
         {
-            MelonLoader.MelonLogger.Warning($"[SuperHackerGolf] Config save failed: {ex.GetType().Name}: {ex.Message}");
+            MelonLoader.MelonLogger.Warning($"[SuperBattleBalls] Config save failed: {ex.GetType().Name}: {ex.Message}");
         }
     }
 

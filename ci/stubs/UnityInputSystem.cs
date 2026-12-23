@@ -1,4 +1,4 @@
-// Compile-time stubs for Unity.InputSystem types used by SuperHackerGolf.
+// Compile-time stubs for Unity.InputSystem types used by SuperBattleBalls.
 // Empty bodies — compiler-only. Do not use at runtime.
 
 #pragma warning disable CS0626, CS0649, CS0414, CS8618, CS8625

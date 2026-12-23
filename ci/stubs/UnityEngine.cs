@@ -1,4 +1,4 @@
-// Compile-time stubs for UnityEngine types used by SuperHackerGolf.
+// Compile-time stubs for UnityEngine types used by SuperBattleBalls.
 // Empty bodies — only the public API surface matters for the C# compiler.
 // DO NOT use these at runtime; they exist solely so CI can build without
 // access to the real Unity Editor / game DLLs.

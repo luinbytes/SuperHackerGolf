@@ -3,7 +3,7 @@ using System.Reflection;
 using MelonLoader;
 using UnityEngine;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     // ── Force-enable player invulnerability (E16) ─────────────────────────────
     //
@@ -32,7 +32,7 @@ public partial class SuperHackerGolf
     // anti-cheat bypass (HarmonyX patches on RegisterHit) that already short-
     // circuits server-side knockout validation.
     //
-    // Keybind: F6 (configurable via SuperHackerGolf.cfg shield_toggle_key).
+    // Keybind: F6 (configurable via SuperBattleBalls.cfg shield_toggle_key).
 
     private bool shieldForcedOn;
     private bool shieldReflectionInitialized;
@@ -75,14 +75,14 @@ public partial class SuperHackerGolf
                 BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
             if (cachedPlayerGolferPlayerInfoProperty == null)
             {
-                MelonLogger.Warning("[SuperHackerGolf] Shield: PlayerGolfer.PlayerInfo property not found");
+                MelonLogger.Warning("[SuperBattleBalls] Shield: PlayerGolfer.PlayerInfo property not found");
                 return;
             }
 
             object playerInfo = cachedPlayerGolferPlayerInfoProperty.GetValue(playerGolfer, null);
             if (playerInfo == null)
             {
-                MelonLogger.Warning("[SuperHackerGolf] Shield: PlayerInfo null on local golfer");
+                MelonLogger.Warning("[SuperBattleBalls] Shield: PlayerInfo null on local golfer");
                 return;
             }
             cachedPlayerInfoType = playerInfo.GetType();
@@ -124,7 +124,7 @@ public partial class SuperHackerGolf
                 cachedKnockoutImmunityHasImmunityField != null;
 
             MelonLogger.Msg(
-                $"[SuperHackerGolf] Shield reflection: " +
+                $"[SuperBattleBalls] Shield reflection: " +
                 $"shieldField={(cachedShieldActiveField != null ? "Y" : "n")} " +
                 $"shieldOnChanged={(cachedShieldOnChangedMethod != null ? "Y" : "n")} " +
                 $"shieldLocalActivate={(cachedShieldLocalActivateMethod != null ? "Y" : "n")} " +
@@ -135,7 +135,7 @@ public partial class SuperHackerGolf
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] Shield reflection init failed: {ex.GetType().Name}: {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] Shield reflection init failed: {ex.GetType().Name}: {ex.Message}");
         }
     }
 
@@ -153,7 +153,7 @@ public partial class SuperHackerGolf
             EnsureShieldReflectionInitialized();
             if (!shieldReflectionAvailable)
             {
-                MelonLogger.Warning("[SuperHackerGolf] Shield toggle skipped — reflection not ready");
+                MelonLogger.Warning("[SuperBattleBalls] Shield toggle skipped — reflection not ready");
                 return;
             }
         }
@@ -161,7 +161,7 @@ public partial class SuperHackerGolf
         shieldForcedOn = !shieldForcedOn;
         ApplyForcedShieldState(shieldForcedOn);
         MarkHudDirty();
-        MelonLogger.Msg($"[SuperHackerGolf] Forced shield: {(shieldForcedOn ? "ON" : "OFF")}");
+        MelonLogger.Msg($"[SuperBattleBalls] Forced shield: {(shieldForcedOn ? "ON" : "OFF")}");
     }
 
     internal void ApplyForcedShieldState(bool enabled)
@@ -190,7 +190,7 @@ public partial class SuperHackerGolf
                     }
                     catch (Exception ex)
                     {
-                        MelonLogger.Warning($"[SuperHackerGolf] Shield OnChanged hook threw: {ex.InnerException?.Message ?? ex.Message}");
+                        MelonLogger.Warning($"[SuperBattleBalls] Shield OnChanged hook threw: {ex.InnerException?.Message ?? ex.Message}");
                     }
                 }
             }
@@ -224,7 +224,7 @@ public partial class SuperHackerGolf
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] Shield apply failed: {ex.GetType().Name}: {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] Shield apply failed: {ex.GetType().Name}: {ex.Message}");
         }
     }
 

@@ -7,7 +7,7 @@ using MelonLoader;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     // ── E24: weapon aimbot + mine hit automation + bunnyhop ───────────────────
     //
@@ -126,7 +126,7 @@ public partial class SuperHackerGolf
 
             if (lockOnTargetType == null || lockOnUiMgrType == null)
             {
-                MelonLogger.Warning("[SuperHackerGolf] Weapon assist: LockOn types not found");
+                MelonLogger.Warning("[SuperBattleBalls] Weapon assist: LockOn types not found");
                 return;
             }
 
@@ -155,14 +155,14 @@ public partial class SuperHackerGolf
             InstallWeaponAssistHarmonyPatches();
 
             MelonLogger.Msg(
-                $"[SuperHackerGolf] Weapon assist reflection: " +
+                $"[SuperBattleBalls] Weapon assist reflection: " +
                 $"GetLockOnPosition={(cachedLockOnTargetGetPositionMethod != null ? "Y" : "n")} " +
                 $"activeTargets field={(cachedLockOnTargetUiManagerActiveTargetsField != null ? "Y" : "n")} " +
                 $"ready={weaponAssistReflectionAvailable}");
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] Weapon assist reflection init failed: {ex.GetType().Name}: {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] Weapon assist reflection init failed: {ex.GetType().Name}: {ex.Message}");
         }
     }
 
@@ -181,7 +181,7 @@ public partial class SuperHackerGolf
             }
             if (playerInventoryType == null)
             {
-                MelonLogger.Warning("[SuperHackerGolf] Weapon assist: PlayerInventory type not found");
+                MelonLogger.Warning("[SuperBattleBalls] Weapon assist: PlayerInventory type not found");
                 return;
             }
 
@@ -199,17 +199,17 @@ public partial class SuperHackerGolf
             }
             if (target == null)
             {
-                MelonLogger.Warning("[SuperHackerGolf] Weapon assist: PlayerInventory.GetFirearmAimPoint not found");
+                MelonLogger.Warning("[SuperBattleBalls] Weapon assist: PlayerInventory.GetFirearmAimPoint not found");
                 return;
             }
 
-            HarmonyLib.Harmony harmony = new HarmonyLib.Harmony("com.lumods.superhackergolf.weaponassist");
-            MethodInfo postfix = typeof(SuperHackerGolf).GetMethod(
+            HarmonyLib.Harmony harmony = new HarmonyLib.Harmony("com.lumods.super-battle-balls.weaponassist");
+            MethodInfo postfix = typeof(SuperBattleBalls).GetMethod(
                 nameof(WeaponAssistGetFirearmAimPointPostfix),
                 BindingFlags.NonPublic | BindingFlags.Static);
             harmony.Patch(target, null, new HarmonyMethod(postfix));
             weaponAssistHarmonyInstalled = true;
-            MelonLogger.Msg("[SuperHackerGolf] Patched PlayerInventory.GetFirearmAimPoint (weapon aimbot postfix)");
+            MelonLogger.Msg("[SuperBattleBalls] Patched PlayerInventory.GetFirearmAimPoint (weapon aimbot postfix)");
 
             // Resolve TryUseItem(bool, out bool) for auto-fire.
             for (int i = 0; i < methods.Length; i++)
@@ -221,17 +221,17 @@ public partial class SuperHackerGolf
                 if (!pars[1].ParameterType.IsByRef) continue;
                 cachedPlayerInventoryTryUseItemMethod = methods[i];
                 cachedTryUseItemArgs = new object[] { false, false };
-                MelonLogger.Msg("[SuperHackerGolf] Resolved PlayerInventory.TryUseItem for weapon auto-fire");
+                MelonLogger.Msg("[SuperBattleBalls] Resolved PlayerInventory.TryUseItem for weapon auto-fire");
                 break;
             }
             if (cachedPlayerInventoryTryUseItemMethod == null)
             {
-                MelonLogger.Warning("[SuperHackerGolf] Weapon auto-fire: PlayerInventory.TryUseItem not found");
+                MelonLogger.Warning("[SuperBattleBalls] Weapon auto-fire: PlayerInventory.TryUseItem not found");
             }
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] Weapon assist Harmony install failed: {ex.GetType().Name}: {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] Weapon assist Harmony install failed: {ex.GetType().Name}: {ex.Message}");
         }
     }
 
@@ -256,7 +256,7 @@ public partial class SuperHackerGolf
         if (now - weaponAimPostfixLastLogTime > 1.0)
         {
             weaponAimPostfixLastLogTime = now;
-            MelonLogger.Msg($"[SuperHackerGolf] Aimbot postfix hit — calls/s={weaponAimPostfixCallCount} runtimeEnabled={weaponAssistRuntimeEnabled} overrideValid={weaponAssistOverrideAimValid}");
+            MelonLogger.Msg($"[SuperBattleBalls] Aimbot postfix hit — calls/s={weaponAimPostfixCallCount} runtimeEnabled={weaponAssistRuntimeEnabled} overrideValid={weaponAssistOverrideAimValid}");
             weaponAimPostfixCallCount = 0;
         }
 
@@ -281,7 +281,7 @@ public partial class SuperHackerGolf
             }
             if (landmineType == null)
             {
-                MelonLogger.Warning("[SuperHackerGolf] Mine assist: Landmine type not found");
+                MelonLogger.Warning("[SuperBattleBalls] Mine assist: Landmine type not found");
                 return;
             }
             cachedLandmineTypeStatic = landmineType;
@@ -291,8 +291,8 @@ public partial class SuperHackerGolf
             cachedLandmineNetworkIsArmedSetter = landmineType.GetProperty("NetworkisArmed", bf);
             cachedLandmineIsArmedFieldStatic = landmineType.GetField("isArmed", bf);
 
-            HarmonyLib.Harmony harmony = new HarmonyLib.Harmony("com.lumods.superhackergolf.mineassist");
-            MethodInfo prefix = typeof(SuperHackerGolf).GetMethod(
+            HarmonyLib.Harmony harmony = new HarmonyLib.Harmony("com.lumods.super-battle-balls.mineassist");
+            MethodInfo prefix = typeof(SuperBattleBalls).GetMethod(
                 nameof(MineAssistForceArmedPrefix),
                 BindingFlags.NonPublic | BindingFlags.Static);
 
@@ -303,7 +303,7 @@ public partial class SuperHackerGolf
             {
                 harmony.Patch(onHit, new HarmonyMethod(prefix));
                 patched++;
-                MelonLogger.Msg("[SuperHackerGolf] Patched Landmine.OnServerWasHitByGolfSwing (force-arm prefix)");
+                MelonLogger.Msg("[SuperBattleBalls] Patched Landmine.OnServerWasHitByGolfSwing (force-arm prefix)");
             }
 
             MethodInfo onColl = landmineType.GetMethod("OnCollisionEnter", bf);
@@ -311,14 +311,14 @@ public partial class SuperHackerGolf
             {
                 harmony.Patch(onColl, new HarmonyMethod(prefix));
                 patched++;
-                MelonLogger.Msg("[SuperHackerGolf] Patched Landmine.OnCollisionEnter (force-arm prefix)");
+                MelonLogger.Msg("[SuperBattleBalls] Patched Landmine.OnCollisionEnter (force-arm prefix)");
             }
 
             mineAssistHarmonyInstalled = patched > 0;
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] Mine assist Harmony install failed: {ex.GetType().Name}: {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] Mine assist Harmony install failed: {ex.GetType().Name}: {ex.Message}");
         }
     }
 
@@ -367,14 +367,14 @@ public partial class SuperHackerGolf
                 cachedPlayerMovementIsGroundedProperty != null;
 
             MelonLogger.Msg(
-                $"[SuperHackerGolf] Bunnyhop reflection: " +
+                $"[SuperBattleBalls] Bunnyhop reflection: " +
                 $"TryTriggerJump={(cachedPlayerMovementTryTriggerJumpMethod != null ? "Y" : "n")} " +
                 $"IsGrounded={(cachedPlayerMovementIsGroundedProperty != null ? "Y" : "n")} " +
                 $"ready={bunnyhopReflectionAvailable}");
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] Bunnyhop reflection init failed: {ex.GetType().Name}: {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] Bunnyhop reflection init failed: {ex.GetType().Name}: {ex.Message}");
         }
     }
 
@@ -404,7 +404,7 @@ public partial class SuperHackerGolf
         aimbotHasLockedTarget = false;
         aimbotSmoothVelocity = Vector3.zero;
         weaponAssistOverrideAimValid = false;
-        MelonLogger.Msg($"[SuperHackerGolf] Aimbot mode: {prev} -> {mode}");
+        MelonLogger.Msg($"[SuperBattleBalls] Aimbot mode: {prev} -> {mode}");
         MarkHudDirty();
 
         // Apply mode presets — only overwrite the affected sub-settings when
@@ -455,7 +455,7 @@ public partial class SuperHackerGolf
             try { EnsureWeaponAssistReflectionInitialized(); }
             catch (Exception ex)
             {
-                MelonLogger.Warning($"[SuperHackerGolf] Weapon assist init threw {ex.GetType().Name}: {ex.Message} — reverting to Off");
+                MelonLogger.Warning($"[SuperBattleBalls] Weapon assist init threw {ex.GetType().Name}: {ex.Message} — reverting to Off");
                 aimbotMode = AimbotMode.Off;
                 weaponAssistRuntimeEnabled = false;
             }
@@ -465,14 +465,14 @@ public partial class SuperHackerGolf
     internal void ToggleMineAssist()
     {
         mineAssistEnabled = !mineAssistEnabled;
-        MelonLogger.Msg($"[SuperHackerGolf] Mine assist: {(mineAssistEnabled ? "ON — host-only effect" : "OFF")}");
+        MelonLogger.Msg($"[SuperBattleBalls] Mine assist: {(mineAssistEnabled ? "ON — host-only effect" : "OFF")}");
         MarkHudDirty();
         if (mineAssistEnabled)
         {
             try { InstallMineAssistHarmonyPatches(); }
             catch (Exception ex)
             {
-                MelonLogger.Warning($"[SuperHackerGolf] Mine assist init threw {ex.GetType().Name}: {ex.Message} — disabling");
+                MelonLogger.Warning($"[SuperBattleBalls] Mine assist init threw {ex.GetType().Name}: {ex.Message} — disabling");
                 mineAssistEnabled = false;
             }
         }
@@ -481,14 +481,14 @@ public partial class SuperHackerGolf
     internal void ToggleBunnyhop()
     {
         bunnyhopEnabled = !bunnyhopEnabled;
-        MelonLogger.Msg($"[SuperHackerGolf] Bunnyhop: {(bunnyhopEnabled ? "ON" : "OFF")}");
+        MelonLogger.Msg($"[SuperBattleBalls] Bunnyhop: {(bunnyhopEnabled ? "ON" : "OFF")}");
         MarkHudDirty();
         if (bunnyhopEnabled)
         {
             try { EnsureBunnyhopReflectionInitialized(); }
             catch (Exception ex)
             {
-                MelonLogger.Warning($"[SuperHackerGolf] Bunnyhop init threw {ex.GetType().Name}: {ex.Message} — disabling");
+                MelonLogger.Warning($"[SuperBattleBalls] Bunnyhop init threw {ex.GetType().Name}: {ex.Message} — disabling");
                 bunnyhopEnabled = false;
             }
         }
@@ -555,7 +555,7 @@ public partial class SuperHackerGolf
             if (isActive != wasActive)
             {
                 weaponAssistLastLoggedActiveState = isActive;
-                MelonLogger.Msg($"[SuperHackerGolf] Aimbot {(isActive ? "LOCKED" : "idle")} — " +
+                MelonLogger.Msg($"[SuperBattleBalls] Aimbot {(isActive ? "LOCKED" : "idle")} — " +
                     $"targets={weaponAssistLastTargetCount} inCone/s={weaponAssistEvalFoundInCone} " +
                     $"item={GetLocalPlayerEquippedItemType()}");
             }
@@ -784,7 +784,7 @@ public partial class SuperHackerGolf
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] TickWeaponAssistTargetSelection threw {ex.GetType().Name}: {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] TickWeaponAssistTargetSelection threw {ex.GetType().Name}: {ex.Message}");
         }
     }
 
@@ -851,7 +851,7 @@ public partial class SuperHackerGolf
                 if (!legitRotateLoggedOrbitNull)
                 {
                     legitRotateLoggedOrbitNull = true;
-                    MelonLogger.Warning("[SuperHackerGolf] Legit aim: TryGetOrbitModule returned null — " +
+                    MelonLogger.Warning("[SuperBattleBalls] Legit aim: TryGetOrbitModule returned null — " +
                         "CameraModuleController.CurrentModuleType is not Orbit (photo/overview/menu?). " +
                         "Legit rotation inactive until camera returns to gameplay mode.");
                 }
@@ -862,7 +862,7 @@ public partial class SuperHackerGolf
                 if (!legitRotateLoggedSettersNull)
                 {
                     legitRotateLoggedSettersNull = true;
-                    MelonLogger.Warning($"[SuperHackerGolf] Legit aim: orbit Set methods not resolved. " +
+                    MelonLogger.Warning($"[SuperBattleBalls] Legit aim: orbit Set methods not resolved. " +
                         $"SetYaw={(cachedOrbitSetYawMethod != null ? "Y" : "n")} " +
                         $"SetPitch={(cachedOrbitSetPitchMethod != null ? "Y" : "n")} " +
                         $"orbitType={orbitModule.GetType().FullName}");
@@ -879,7 +879,7 @@ public partial class SuperHackerGolf
                     if (!legitRotateLoggedCamNull)
                     {
                         legitRotateLoggedCamNull = true;
-                        MelonLogger.Warning("[SuperHackerGolf] Legit aim: Camera.main and GameManager.Camera both null");
+                        MelonLogger.Warning("[SuperBattleBalls] Legit aim: Camera.main and GameManager.Camera both null");
                     }
                     return;
                 }
@@ -932,14 +932,14 @@ public partial class SuperHackerGolf
             {
                 legitRotateEverLoggedSuccess = true;
                 legitRotateLastLogTime = logNow;
-                MelonLogger.Msg($"[SuperHackerGolf] Legit aim ACTIVE — first SetYaw/SetPitch invoke succeeded. " +
+                MelonLogger.Msg($"[SuperBattleBalls] Legit aim ACTIVE — first SetYaw/SetPitch invoke succeeded. " +
                     $"curYaw={curYaw:F1} tgtYaw={targetYaw:F1} curPitch={curPitch:F1} tgtPitch={targetPitch:F1} " +
                     $"newYaw={newYaw:F1} newPitch={newPitch:F1} t={t:F3} camPos=({camPos.x:F1},{camPos.y:F1},{camPos.z:F1})");
             }
             else if (logNow - legitRotateLastLogTime > 2.0)
             {
                 legitRotateLastLogTime = logNow;
-                MelonLogger.Msg($"[SuperHackerGolf] Legit aim tick — calls/2s={legitRotateCallCount} " +
+                MelonLogger.Msg($"[SuperBattleBalls] Legit aim tick — calls/2s={legitRotateCallCount} " +
                     $"tgtYaw={targetYaw:F1} curYaw={curYaw:F1} Δ={Mathf.DeltaAngle(curYaw, targetYaw):F1}° " +
                     $"tgtPitch={targetPitch:F1} curPitch={curPitch:F1}");
                 legitRotateCallCount = 0;
@@ -954,7 +954,7 @@ public partial class SuperHackerGolf
             if (now - weaponAssistLastLogTime > 5.0)
             {
                 weaponAssistLastLogTime = now;
-                MelonLogger.Warning($"[SuperHackerGolf] Legit aim rotate threw {ex.GetType().Name}: {ex.Message}");
+                MelonLogger.Warning($"[SuperBattleBalls] Legit aim rotate threw {ex.GetType().Name}: {ex.Message}");
             }
         }
     }

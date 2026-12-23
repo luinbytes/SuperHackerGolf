@@ -3,7 +3,7 @@ using System.Reflection;
 using MelonLoader;
 using UnityEngine;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     // ── Game physics reflection ────────────────────────────────────────────────
     //
@@ -121,13 +121,13 @@ public partial class SuperHackerGolf
                         {
                             cachedBallGroundableMask = iv;
                         }
-                        MelonLogger.Msg($"[SuperHackerGolf] BallGroundableMask resolved: 0x{cachedBallGroundableMask:X8}");
+                        MelonLogger.Msg($"[SuperBattleBalls] BallGroundableMask resolved: 0x{cachedBallGroundableMask:X8}");
                     }
                 }
             }
             catch (Exception ex)
             {
-                MelonLogger.Warning($"[SuperHackerGolf] BallGroundableMask resolution failed: {ex.GetType().Name}");
+                MelonLogger.Warning($"[SuperBattleBalls] BallGroundableMask resolution failed: {ex.GetType().Name}");
             }
         }
         return cachedBallGroundableMask;
@@ -179,7 +179,7 @@ public partial class SuperHackerGolf
             }
             ballPhysicsMaterialInitialized = true;
 
-            MelonLogger.Msg($"[SuperHackerGolf] Ball physics material: bounciness={cachedBallBounciness:F3} dynamicFriction={cachedBallDynamicFriction:F3}");
+            MelonLogger.Msg($"[SuperBattleBalls] Ball physics material: bounciness={cachedBallBounciness:F3} dynamicFriction={cachedBallDynamicFriction:F3}");
         }
         catch { }
     }
@@ -209,7 +209,7 @@ public partial class SuperHackerGolf
 
         if (gmType == null)
         {
-            MelonLogger.Warning("[SuperHackerGolf] GameManager type not found — physics reflection using fallback defaults");
+            MelonLogger.Warning("[SuperBattleBalls] GameManager type not found — physics reflection using fallback defaults");
             return;
         }
 
@@ -227,7 +227,7 @@ public partial class SuperHackerGolf
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] ItemSettings reflection failed: {ex.GetType().Name}");
+            MelonLogger.Warning($"[SuperBattleBalls] ItemSettings reflection failed: {ex.GetType().Name}");
         }
 
         // GameManager.GolfBallSettings (static)
@@ -263,11 +263,11 @@ public partial class SuperHackerGolf
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] GolfBallSettings reflection failed: {ex.GetType().Name}");
+            MelonLogger.Warning($"[SuperBattleBalls] GolfBallSettings reflection failed: {ex.GetType().Name}");
         }
 
         MelonLogger.Msg(
-            $"[SuperHackerGolf] Physics reflection: " +
+            $"[SuperBattleBalls] Physics reflection: " +
             $"RD_base={cachedRocketDriverBaseNormalizedSwingPower:F3} RD_full={cachedRocketDriverFullNormalizedSwingPower:F3} " +
             $"rdAirDrag={cachedRocketDriverAirDragFactor:F6} " +
             $"fullStopMaxPitch={cachedGroundFullStopMaxPitch:F1}° fullRollMinPitch={cachedGroundFullRollMinPitch:F1}° " +

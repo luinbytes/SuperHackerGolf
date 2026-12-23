@@ -1,4 +1,4 @@
-// Compile-time stubs for MelonLoader types used by SuperHackerGolf.
+// Compile-time stubs for MelonLoader types used by SuperBattleBalls.
 // Only the API surface required by the mod is modelled; everything else
 // is either omitted or stubbed empty.
 

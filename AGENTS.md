@@ -1,4 +1,4 @@
-# SuperHackerGolf
+# SuperBattleBalls
 
 <!-- workflow:begin (written by luinbytes/workflow sync.py) -->
 ## Workflow

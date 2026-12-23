@@ -4,7 +4,7 @@ using System.Text;
 using MelonLoader;
 using UnityEngine;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     // ── Wind compensation (D2 graft, E2 rewrite) ───────────────────────────────
     //
@@ -106,12 +106,12 @@ public partial class SuperHackerGolf
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] Wind: assembly scan failed: {ex.GetType().Name}");
+            MelonLogger.Warning($"[SuperBattleBalls] Wind: assembly scan failed: {ex.GetType().Name}");
         }
 
         if (cachedWindManagerType == null)
         {
-            MelonLogger.Warning("[SuperHackerGolf] Wind: WindManager type not found in any loaded assembly. Wind prediction disabled.");
+            MelonLogger.Warning("[SuperBattleBalls] Wind: WindManager type not found in any loaded assembly. Wind prediction disabled.");
             windDiagnosticReadout = "(WindManager type missing)";
             return;
         }
@@ -151,7 +151,7 @@ public partial class SuperHackerGolf
         try
         {
             StringBuilder sb = new StringBuilder(256);
-            sb.Append("[SuperHackerGolf] Wind API resolved: ");
+            sb.Append("[SuperBattleBalls] Wind API resolved: ");
             sb.Append("Wind=").Append(cachedWindVectorProperty != null ? "Y" : "n");
             sb.Append(" CurDir=").Append(cachedWindDirectionProperty != null ? "Y" : "n");
             sb.Append(" CurSpd=").Append(cachedWindSpeedProperty != null ? "Y" : "n");
@@ -297,7 +297,7 @@ public partial class SuperHackerGolf
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] Wind: FindObjectsByType failed: {ex.GetType().Name}");
+            MelonLogger.Warning($"[SuperBattleBalls] Wind: FindObjectsByType failed: {ex.GetType().Name}");
         }
 
         return null;
@@ -362,7 +362,7 @@ public partial class SuperHackerGolf
             }
             if (hittable == null)
             {
-                MelonLogger.Msg("[SuperHackerGolf] Wind: Hittable component not found on golfBall");
+                MelonLogger.Msg("[SuperBattleBalls] Wind: Hittable component not found on golfBall");
                 return;
             }
             cachedBallHittableComponent = hittable;
@@ -451,11 +451,11 @@ public partial class SuperHackerGolf
                 }
             }
 
-            MelonLogger.Msg($"[SuperHackerGolf] Ball factors: WindFactor={cachedBallWindFactor:F3} CrossWindFactor={cachedBallCrossWindFactor:F3} MaxPowerSwingHitSpeed={cachedBallMaxSwingHitSpeed:F2} MaxPowerPuttHitSpeed={cachedBallMaxPuttHitSpeed:F2}");
+            MelonLogger.Msg($"[SuperBattleBalls] Ball factors: WindFactor={cachedBallWindFactor:F3} CrossWindFactor={cachedBallCrossWindFactor:F3} MaxPowerSwingHitSpeed={cachedBallMaxSwingHitSpeed:F2} MaxPowerPuttHitSpeed={cachedBallMaxPuttHitSpeed:F2}");
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] RefreshBallWindFactors failed: {ex.GetType().Name}: {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] RefreshBallWindFactors failed: {ex.GetType().Name}: {ex.Message}");
         }
     }
 

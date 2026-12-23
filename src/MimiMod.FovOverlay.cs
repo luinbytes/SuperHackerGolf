@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     // ── E30c: FOV circle overlay ──────────────────────────────────────────────
     //

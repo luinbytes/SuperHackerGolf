@@ -3,7 +3,7 @@ using MelonLoader;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     // ── Tabbed settings GUI (E24 neverlose-inspired redesign) ─────────────────
     //
@@ -369,7 +369,7 @@ public partial class SuperHackerGolf
         catch (Exception ex)
         {
             GUILayout.Label($"<color=#F85149><b>Tab render failed:</b></color>\n<color=#E6EDF3>{ex.GetType().Name}: {ex.Message}</color>", cachedLabelStyle);
-            MelonLogger.Warning($"[SuperHackerGolf] Settings tab {settingsCurrentTab} render threw {ex.GetType().Name}: {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] Settings tab {settingsCurrentTab} render threw {ex.GetType().Name}: {ex.Message}");
         }
         finally
         {
@@ -775,7 +775,7 @@ public partial class SuperHackerGolf
 
         GUILayout.BeginVertical(cachedCardStyle);
         bool newTelemetry = GUILayout.Toggle(telemetryEnabled,
-            "  <b>Log shots to CSV</b>  <color=#7D8590>(SuperHackerGolf-telemetry.csv)</color>",
+            "  <b>Log shots to CSV</b>  <color=#7D8590>(SuperBattleBalls-telemetry.csv)</color>",
             cachedToggleStyle);
         if (newTelemetry != telemetryEnabled) telemetryEnabled = newTelemetry;
 
@@ -882,7 +882,7 @@ public partial class SuperHackerGolf
 
         GUILayout.Space(6);
         // Avoid nested rich-text color tags — Unity's parser can choke on them.
-        GUILayout.Label("<color=#7D8590>Config file:</color>  <color=#D6DCE4>Mods/SuperHackerGolf.cfg</color>", cachedLabelStyle);
+        GUILayout.Label("<color=#7D8590>Config file:</color>  <color=#D6DCE4>Mods/SuperBattleBalls.cfg</color>", cachedLabelStyle);
     }
 
     private void DrawKeyRow(string label, string keyLabel)

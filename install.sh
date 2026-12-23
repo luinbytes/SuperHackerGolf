@@ -30,6 +30,8 @@ fi
 
 mkdir -p "$MODS_DIR"
 cp "$SRC" "$MODS_DIR/SuperBattleBalls.dll"
+# The copy under the old name would load as a second mod.
+rm -f "$MODS_DIR/SuperHackerGolf.dll"
 
 echo "Installed to: $MODS_DIR/SuperBattleBalls.dll"
 echo "Launch the game via Steam to test (NOT via r2modman — it overrides with BepInEx proxy)."

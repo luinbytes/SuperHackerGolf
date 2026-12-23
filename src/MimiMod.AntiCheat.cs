@@ -4,7 +4,7 @@ using System.Reflection;
 using MelonLoader;
 using UnityEngine;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     // ── Anti-cheat rate awareness (D5 graft) ───────────────────────────────────
     //
@@ -85,7 +85,7 @@ public partial class SuperHackerGolf
 
         if (cachedAntiCheatRateCheckerType == null)
         {
-            MelonLogger.Msg("[SuperHackerGolf] AntiCheat types not resolved — using fallback rate floor 0.5s");
+            MelonLogger.Msg("[SuperBattleBalls] AntiCheat types not resolved — using fallback rate floor 0.5s");
             return;
         }
 
@@ -93,7 +93,7 @@ public partial class SuperHackerGolf
         TrySubscribeToDetectionEvents();
 
         MelonLogger.Msg(
-            $"[SuperHackerGolf] AntiCheat awareness online. Floor between automated actions: {(cachedExpectedMinTimeBetweenHits * antiCheatSafetyMargin):F3}s");
+            $"[SuperBattleBalls] AntiCheat awareness online. Floor between automated actions: {(cachedExpectedMinTimeBetweenHits * antiCheatSafetyMargin):F3}s");
     }
 
     private void TryReadExpectedMinTimeFromInstance()
@@ -179,7 +179,7 @@ public partial class SuperHackerGolf
                 return;
             }
 
-            MethodInfo handler = typeof(SuperHackerGolf).GetMethod(nameof(OnAntiCheatDetectionEventFired), BindingFlags.NonPublic | BindingFlags.Static);
+            MethodInfo handler = typeof(SuperBattleBalls).GetMethod(nameof(OnAntiCheatDetectionEventFired), BindingFlags.NonPublic | BindingFlags.Static);
             if (handler == null)
             {
                 return;
@@ -206,7 +206,7 @@ public partial class SuperHackerGolf
             if (wrapped == null)
             {
                 // Couldn't bind — fall back to logging that the event exists but we can't hook.
-                MelonLogger.Msg($"[SuperHackerGolf] {t.Name}.{eventName} event present but delegate type {handlerType.Name} couldn't be bound; skipping canary");
+                MelonLogger.Msg($"[SuperBattleBalls] {t.Name}.{eventName} event present but delegate type {handlerType.Name} couldn't be bound; skipping canary");
                 return;
             }
 
@@ -231,11 +231,11 @@ public partial class SuperHackerGolf
             }
 
             addMethod.Invoke(instance, new object[] { wrapped });
-            MelonLogger.Msg($"[SuperHackerGolf] Hooked anti-cheat canary: {t.Name}.{eventName}");
+            MelonLogger.Msg($"[SuperBattleBalls] Hooked anti-cheat canary: {t.Name}.{eventName}");
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] anti-cheat canary subscribe failed on {t.Name}.{eventName}: {ex.GetType().Name}");
+            MelonLogger.Warning($"[SuperBattleBalls] anti-cheat canary subscribe failed on {t.Name}.{eventName}: {ex.GetType().Name}");
         }
     }
 

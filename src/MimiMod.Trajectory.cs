@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     private void UpdateTrails()
     {
@@ -259,7 +259,7 @@ public partial class SuperHackerGolf
         catch (Exception ex)
         {
             // E20: scene-teardown hardening. See FreezePredictedTrajectorySnapshot.
-            MelonLoader.MelonLogger.Warning($"[SuperHackerGolf] BuildPredictedTrajectoryPoints swallowed {ex.GetType().Name}: {ex.Message}");
+            MelonLoader.MelonLogger.Warning($"[SuperBattleBalls] BuildPredictedTrajectoryPoints swallowed {ex.GetType().Name}: {ex.Message}");
             try { outputPoints?.Clear(); } catch { }
             predictedPathCacheValid = false;
         }
@@ -649,7 +649,7 @@ public partial class SuperHackerGolf
         }
         catch (Exception ex)
         {
-            MelonLoader.MelonLogger.Warning($"[SuperHackerGolf] FreezePredictedTrajectorySnapshot swallowed {ex.GetType().Name}: {ex.Message}");
+            MelonLoader.MelonLogger.Warning($"[SuperBattleBalls] FreezePredictedTrajectorySnapshot swallowed {ex.GetType().Name}: {ex.Message}");
             // Reset the state caches so we don't re-enter a bad code path.
             try { frozenPredictedPathPoints?.Clear(); } catch { }
             predictedPathCacheValid = false;

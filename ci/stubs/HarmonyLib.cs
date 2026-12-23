@@ -1,4 +1,4 @@
-// Compile-time stubs for HarmonyLib (0Harmony) types used by SuperHackerGolf.
+// Compile-time stubs for HarmonyLib (0Harmony) types used by SuperBattleBalls.
 
 using System;
 using System.Reflection;

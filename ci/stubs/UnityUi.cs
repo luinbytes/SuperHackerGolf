@@ -1,4 +1,4 @@
-// Compile-time stubs for UnityEngine.UI types used by SuperHackerGolf.
+// Compile-time stubs for UnityEngine.UI types used by SuperBattleBalls.
 
 using UnityEngine;
 

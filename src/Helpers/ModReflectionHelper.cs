@@ -244,7 +244,7 @@ internal static class ModReflectionHelper
         }
         try
         {
-            MelonLoader.MelonLogger.Msg($"[SuperHackerGolf] resolved {instanceType.Name}.{label} via '{winningName}'");
+            MelonLoader.MelonLogger.Msg($"[SuperBattleBalls] resolved {instanceType.Name}.{label} via '{winningName}'");
         }
         catch
         {
@@ -264,7 +264,7 @@ internal static class ModReflectionHelper
         try
         {
             MelonLoader.MelonLogger.Warning(
-                $"[SuperHackerGolf] {instanceType.Name}.{label} cascade missed all candidates: [{string.Join(",", candidateNames)}]");
+                $"[SuperBattleBalls] {instanceType.Name}.{label} cascade missed all candidates: [{string.Join(",", candidateNames)}]");
         }
         catch
         {

@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     private void MarkHudDirty()
     {

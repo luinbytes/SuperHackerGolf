@@ -1,6 +1,6 @@
-# SuperHackerGolf
+# SuperBattleBalls
 
-![Build](https://github.com/luinbytes/SuperHackerGolf/actions/workflows/build.yml/badge.svg)
+![Build](https://github.com/luinbytes/SuperBattleBalls/actions/workflows/build.yml/badge.svg)
 
 Client-side cheat mod for **Super Battle Golf** built on MelonLoader.
 
@@ -85,7 +85,7 @@ Every hotkey is rebindable from the in-game CONFIG tab — click a bind slot, pr
 | `Mouse4`  | Default weapon-aimbot hold key    |
 | RMB       | Auto-aim camera (hold)            |
 
-All binds are persisted to `Mods/SuperHackerGolf.cfg` when you hit **Save** on the CONFIG tab.
+All binds are persisted to `Mods/SuperBattleBalls.cfg` when you hit **Save** on the CONFIG tab.
 
 ## Requirements
 
@@ -108,7 +108,7 @@ dotnet build -c Release
 ./install.sh
 ```
 
-Outputs `bin/Release/SuperHackerGolf.dll` and copies it into `<gamefolder>/Mods/`.
+Outputs `bin/Release/SuperBattleBalls.dll` and copies it into `<gamefolder>/Mods/`.
 
 ### CI build (no game install required)
 
@@ -121,10 +121,10 @@ dotnet build ci/stubs/MelonLoaderStubs.csproj -c Release
 dotnet build ci/stubs/HarmonyStubs.csproj -c Release
 dotnet build ci/stubs/UnityInputSystemStubs.csproj -c Release
 dotnet build ci/stubs/TextMeshProStubs.csproj -c Release
-dotnet build SuperHackerGolf.csproj -c Release /p:CI=true
+dotnet build SuperBattleBalls.csproj -c Release /p:CI=true
 ```
 
-The `CI=true` property flips the conditional `<ItemGroup>` in `SuperHackerGolf.csproj` between the game-install references (local mode) and the stub references (CI mode). Stub sources are under `ci/stubs/` and are excluded from the main project's compile glob.
+The `CI=true` property flips the conditional `<ItemGroup>` in `SuperBattleBalls.csproj` between the game-install references (local mode) and the stub references (CI mode). Stub sources are under `ci/stubs/` and are excluded from the main project's compile glob.
 
 ## Project structure
 

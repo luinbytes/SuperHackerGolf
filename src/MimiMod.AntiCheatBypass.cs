@@ -3,7 +3,7 @@ using System.Reflection;
 using HarmonyLib;
 using MelonLoader;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     // ── Anti-cheat bypass (D5 rewrite) ─────────────────────────────────────────
     //
@@ -89,21 +89,21 @@ public partial class SuperHackerGolf
                 MethodInfo target = AccessTools.Method(rateCheckerType, "RegisterHit", Type.EmptyTypes);
                 if (target != null)
                 {
-                    MethodInfo prefix = typeof(SuperHackerGolf).GetMethod(
+                    MethodInfo prefix = typeof(SuperBattleBalls).GetMethod(
                         nameof(AntiCheatRegisterHitPrefix),
                         BindingFlags.NonPublic | BindingFlags.Static);
                     harmony.Patch(target, new HarmonyMethod(prefix));
                     patched++;
-                    MelonLogger.Msg("[SuperHackerGolf] Patched AntiCheatRateChecker.RegisterHit");
+                    MelonLogger.Msg("[SuperBattleBalls] Patched AntiCheatRateChecker.RegisterHit");
                 }
                 else
                 {
-                    MelonLogger.Warning("[SuperHackerGolf] AntiCheatRateChecker.RegisterHit method not found for patching");
+                    MelonLogger.Warning("[SuperBattleBalls] AntiCheatRateChecker.RegisterHit method not found for patching");
                 }
             }
             else
             {
-                MelonLogger.Warning("[SuperHackerGolf] AntiCheatRateChecker type not found — bypass will be partial");
+                MelonLogger.Warning("[SuperBattleBalls] AntiCheatRateChecker type not found — bypass will be partial");
             }
 
             if (perPlayerType != null)
@@ -121,16 +121,16 @@ public partial class SuperHackerGolf
 
                 if (target != null)
                 {
-                    MethodInfo prefix = typeof(SuperHackerGolf).GetMethod(
+                    MethodInfo prefix = typeof(SuperBattleBalls).GetMethod(
                         nameof(AntiCheatPerPlayerRegisterHitPrefix),
                         BindingFlags.NonPublic | BindingFlags.Static);
                     harmony.Patch(target, new HarmonyMethod(prefix));
                     patched++;
-                    MelonLogger.Msg("[SuperHackerGolf] Patched AntiCheatPerPlayerRateChecker.RegisterHit");
+                    MelonLogger.Msg("[SuperBattleBalls] Patched AntiCheatPerPlayerRateChecker.RegisterHit");
                 }
                 else
                 {
-                    MelonLogger.Warning("[SuperHackerGolf] AntiCheatPerPlayerRateChecker.RegisterHit method not found for patching");
+                    MelonLogger.Warning("[SuperBattleBalls] AntiCheatPerPlayerRateChecker.RegisterHit method not found for patching");
                 }
             }
 
@@ -176,7 +176,7 @@ public partial class SuperHackerGolf
 
             if (bnetmType != null)
             {
-                MethodInfo skipPrefix = typeof(SuperHackerGolf).GetMethod(
+                MethodInfo skipPrefix = typeof(SuperBattleBalls).GetMethod(
                     nameof(AntiCheatSkipPrefix),
                     BindingFlags.NonPublic | BindingFlags.Static);
 
@@ -190,7 +190,7 @@ public partial class SuperHackerGolf
 
                 // OnClientDisconnectReasonMessage: use the kick-arming prefix
                 // so we set the suppression flag before skipping.
-                MethodInfo armPrefix = typeof(SuperHackerGolf).GetMethod(
+                MethodInfo armPrefix = typeof(SuperBattleBalls).GetMethod(
                     nameof(KickSuppressArmPrefix),
                     BindingFlags.NonPublic | BindingFlags.Static);
                 foreach (var m in bnetmType.GetMethods(
@@ -200,18 +200,18 @@ public partial class SuperHackerGolf
                     try
                     {
                         harmony.Patch(m, new HarmonyMethod(armPrefix));
-                        MelonLogger.Msg($"[SuperHackerGolf] Patched BNetworkManager.OnClientDisconnectReasonMessage (arm-suppress)");
+                        MelonLogger.Msg($"[SuperBattleBalls] Patched BNetworkManager.OnClientDisconnectReasonMessage (arm-suppress)");
                         patched++;
                     }
                     catch (Exception ex)
                     {
-                        MelonLogger.Warning($"[SuperHackerGolf] Arm-suppress patch failed: {ex.GetType().Name}: {ex.Message}");
+                        MelonLogger.Warning($"[SuperBattleBalls] Arm-suppress patch failed: {ex.GetType().Name}: {ex.Message}");
                     }
                 }
             }
             else
             {
-                MelonLogger.Warning("[SuperHackerGolf] BNetworkManager type not found — kick bypass skipped");
+                MelonLogger.Warning("[SuperBattleBalls] BNetworkManager type not found — kick bypass skipped");
             }
 
             if (mirrorNetMgrType != null)
@@ -221,7 +221,7 @@ public partial class SuperHackerGolf
                 // loads the offline scene when any transport-level disconnect
                 // happens. Gated on the kick-suppression flag so normal quits
                 // still work.
-                MethodInfo gatePrefix = typeof(SuperHackerGolf).GetMethod(
+                MethodInfo gatePrefix = typeof(SuperBattleBalls).GetMethod(
                     nameof(KickSuppressGatePrefix),
                     BindingFlags.NonPublic | BindingFlags.Static);
 
@@ -240,36 +240,36 @@ public partial class SuperHackerGolf
                     try
                     {
                         harmony.Patch(target, new HarmonyMethod(gatePrefix));
-                        MelonLogger.Msg("[SuperHackerGolf] Patched Mirror.NetworkManager.OnClientDisconnectInternal (gate-suppress)");
+                        MelonLogger.Msg("[SuperBattleBalls] Patched Mirror.NetworkManager.OnClientDisconnectInternal (gate-suppress)");
                         patched++;
                     }
                     catch (Exception ex)
                     {
-                        MelonLogger.Warning($"[SuperHackerGolf] OnClientDisconnectInternal patch failed: {ex.GetType().Name}: {ex.Message}");
+                        MelonLogger.Warning($"[SuperBattleBalls] OnClientDisconnectInternal patch failed: {ex.GetType().Name}: {ex.Message}");
                     }
                 }
                 else
                 {
-                    MelonLogger.Warning("[SuperHackerGolf] Mirror.NetworkManager.OnClientDisconnectInternal not found");
+                    MelonLogger.Warning("[SuperBattleBalls] Mirror.NetworkManager.OnClientDisconnectInternal not found");
                 }
             }
             else
             {
-                MelonLogger.Warning("[SuperHackerGolf] Mirror.NetworkManager type not found — client-side kick gate skipped");
+                MelonLogger.Warning("[SuperBattleBalls] Mirror.NetworkManager type not found — client-side kick gate skipped");
             }
 
             if (patched == 0)
             {
-                MelonLogger.Warning("[SuperHackerGolf] Anti-cheat bypass installed 0 patches — types unavailable at startup");
+                MelonLogger.Warning("[SuperBattleBalls] Anti-cheat bypass installed 0 patches — types unavailable at startup");
             }
             else
             {
-                MelonLogger.Msg($"[SuperHackerGolf] Anti-cheat bypass online ({patched} patches applied)");
+                MelonLogger.Msg($"[SuperBattleBalls] Anti-cheat bypass online ({patched} patches applied)");
             }
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] Anti-cheat bypass install failed: {ex.GetType().Name}: {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] Anti-cheat bypass install failed: {ex.GetType().Name}: {ex.Message}");
         }
     }
 
@@ -288,22 +288,22 @@ public partial class SuperHackerGolf
                 try
                 {
                     harmony.Patch(candidates[i], new HarmonyMethod(prefix));
-                    MelonLogger.Msg($"[SuperHackerGolf] Patched {declaringType.Name}.{methodName}({candidates[i].GetParameters().Length} args)");
+                    MelonLogger.Msg($"[SuperBattleBalls] Patched {declaringType.Name}.{methodName}({candidates[i].GetParameters().Length} args)");
                     count++;
                 }
                 catch (Exception ex)
                 {
-                    MelonLogger.Warning($"[SuperHackerGolf] Patch failed: {declaringType.Name}.{methodName}: {ex.GetType().Name}: {ex.Message}");
+                    MelonLogger.Warning($"[SuperBattleBalls] Patch failed: {declaringType.Name}.{methodName}: {ex.GetType().Name}: {ex.Message}");
                 }
             }
             if (count == 0)
             {
-                MelonLogger.Warning($"[SuperHackerGolf] {declaringType.Name}.{methodName} not found for patching");
+                MelonLogger.Warning($"[SuperBattleBalls] {declaringType.Name}.{methodName} not found for patching");
             }
         }
         catch (Exception ex)
         {
-            MelonLogger.Warning($"[SuperHackerGolf] TryPatchVoidSkip error on {declaringType.Name}.{methodName}: {ex.GetType().Name}: {ex.Message}");
+            MelonLogger.Warning($"[SuperBattleBalls] TryPatchVoidSkip error on {declaringType.Name}.{methodName}: {ex.GetType().Name}: {ex.Message}");
         }
         return count;
     }
@@ -341,7 +341,7 @@ public partial class SuperHackerGolf
         {
             kickSuppressActive = true;
             kickSuppressExpiresAt = UnityEngine.Time.realtimeSinceStartupAsDouble + 10.0;
-            MelonLogger.Msg("[SuperHackerGolf] Kick message intercepted — suppression armed for 10s");
+            MelonLogger.Msg("[SuperBattleBalls] Kick message intercepted — suppression armed for 10s");
         }
         catch { }
         return false;
@@ -362,7 +362,7 @@ public partial class SuperHackerGolf
                 kickSuppressActive = false;
                 return true;
             }
-            MelonLogger.Msg("[SuperHackerGolf] OnClientDisconnectInternal suppressed (kick window active)");
+            MelonLogger.Msg("[SuperBattleBalls] OnClientDisconnectInternal suppressed (kick window active)");
             // Consume the flag — one kick suppression per arm, so a second
             // legitimate disconnect in the same window still falls through.
             kickSuppressActive = false;

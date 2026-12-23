@@ -1,4 +1,4 @@
-// Compile-time stubs for TextMeshPro types used by SuperHackerGolf.
+// Compile-time stubs for TextMeshPro types used by SuperBattleBalls.
 
 using UnityEngine;
 using UnityEngine.UI;

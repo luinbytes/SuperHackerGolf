@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public partial class SuperHackerGolf
+public partial class SuperBattleBalls
 {
     [System.Obsolete]
     public override void OnApplicationStart()
@@ -70,7 +70,7 @@ public partial class SuperHackerGolf
             {
                 onUpdateErrorTimestamps[label] = now;
                 MelonLoader.MelonLogger.Warning(
-                    $"[SuperHackerGolf] {label} threw {ex.GetType().Name}: {ex.Message} " +
+                    $"[SuperBattleBalls] {label} threw {ex.GetType().Name}: {ex.Message} " +
                     $"(silenced for 5s)");
             }
         }

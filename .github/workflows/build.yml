@@ -44,10 +44,10 @@ jobs:
         run: dotnet build ci/stubs/TextMeshProStubs.csproj -c Release --nologo
 
       # ── Build the mod against the stub assembly ──────────────────────────
-      # /p:CI=true activates the conditional ItemGroup in SuperHackerGolf.csproj
+      # /p:CI=true activates the conditional ItemGroup in SuperBattleBalls.csproj
       # that swaps the game-install references for the stub DLLs.
-      - name: Build SuperHackerGolf
-        run: dotnet build SuperHackerGolf.csproj -c Release --nologo /p:CI=true
+      - name: Build SuperBattleBalls
+        run: dotnet build SuperBattleBalls.csproj -c Release --nologo /p:CI=true
 
       # ── Upload the built mod DLL as a workflow artifact ───────────────────
       # AppendTargetFrameworkToOutputPath is false in the csproj, so the DLL
@@ -55,8 +55,8 @@ jobs:
       - name: Upload DLL artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SuperHackerGolf
-          path: bin/Release/SuperHackerGolf.dll
+          name: SuperBattleBalls
+          path: bin/Release/SuperBattleBalls.dll
           if-no-files-found: error
 
       # ── On release (manual): attach DLL to the published release ─────────
@@ -64,7 +64,7 @@ jobs:
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
-          files: bin/Release/SuperHackerGolf.dll
+          files: bin/Release/SuperBattleBalls.dll
 
       # ── Auto-release on every successful push to main ────────────────────
       # Tag format: build-YYYY.MM.DD-<shortsha>. Release body is auto-
@@ -79,7 +79,7 @@ jobs:
           DATE=$(date -u +%Y.%m.%d)
           TAG="build-${DATE}-${SHORT_SHA}"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
-          echo "name=SuperHackerGolf ${TAG}" >> "$GITHUB_OUTPUT"
+          echo "name=SuperBattleBalls ${TAG}" >> "$GITHUB_OUTPUT"
           echo "Tag: ${TAG}"
 
       - name: Create auto-release
@@ -88,7 +88,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "${{ steps.tag.outputs.tag }}" \
-            bin/Release/SuperHackerGolf.dll \
+            bin/Release/SuperBattleBalls.dll \
             --title "${{ steps.tag.outputs.name }}" \
             --generate-notes \
             --target "${{ github.sha }}"
